@@ -1,14 +1,12 @@
-// PracticeUtils.cpp
-#include "PracticeUtils.hpp"
-#include <Geode/cocos/CCDirector.h>       // CCDirector
-#include <Geode/binding/PlayLayer.hpp>  
+#include <Geode/Geode.hpp>
+#include <Geode/binding/PlayLayer.hpp>
 #include <Geode/cocos/CCDirector.h>
-#include <Geode/modify/PauseLayer.hpp>
 #include <Geode/ui/BasedButtonSprite.hpp> // for creating circular buttons
+#include "PracticeUtils.hpp"
 
-  // PlayLayer
 using namespace geode::prelude;
 using namespace std;
+
 bool isInPracticeMode() {
     if (auto scene = CCDirector::get()->getRunningScene()) {
         if (auto playLayer = scene->getChildByType<PlayLayer>(0)) {
@@ -17,6 +15,7 @@ bool isInPracticeMode() {
     }
     return false;
 }
+
 // Move existing buttons
 //sprite comes from CCNode own set of functions for getpos etc
 
